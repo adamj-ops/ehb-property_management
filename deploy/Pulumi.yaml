@@ -1,0 +1,3 @@
+name: propertymanagement
+runtime: nodejs
+description: Infrastructure as Code tool based on Pulumi for Digital Ocean Apps
