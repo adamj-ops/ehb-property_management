@@ -59,8 +59,20 @@ export const useResendEmail = <T = ResendEmailParams>() =>
 export const useGet = (options: Partial<UseQueryOptions<User>> = {}) =>
   useQuery<User>({
     queryKey: ['account'],
-    queryFn: () => apiService.get('/account'),
+    queryFn: async () => {
+      try {
+        return await apiService.get('/account');
+      } catch (error) {
+        // Return null for 401 Unauthorized instead of throwing
+        if (error?.status === 401 || error?.status === 403) {
+          return null;
+        }
+        throw error;
+      }
+    },
     staleTime: 60 * 1000, // 60 seconds
+    retry: false, // Don't retry authentication failures
+    throwOnError: false, // Don't throw errors to prevent loading state issues
     ...options,
   });
 

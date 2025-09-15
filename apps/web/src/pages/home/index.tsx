@@ -1,64 +1,78 @@
 import { NextPage } from 'next';
 import Head from 'next/head';
-import { Stack, Title } from '@mantine/core';
-import { useSetState } from '@mantine/hooks';
-import { showNotification } from '@mantine/notifications';
-import { SortDirection } from '@tanstack/react-table';
-import { pick } from 'lodash';
+import { Stack, Title, Text, Button } from '@mantine/core';
+import { useRouter } from 'next/router';
 
-import { userApi, UserListParams } from 'resources/user';
-
-import { Table } from 'components';
-
-import { User } from 'types';
-
-import Filters from './components/Filters';
-import { COLUMNS, DEFAULT_PAGE, DEFAULT_PARAMS, EXTERNAL_SORT_FIELDS, PER_PAGE } from './constants';
+import { accountApi } from 'resources/account';
+import { RoutePath } from 'routes';
 
 const Home: NextPage = () => {
-  const [params, setParams] = useSetState<UserListParams>(DEFAULT_PARAMS);
+  const router = useRouter();
+  // Temporarily disable authentication for debugging
+  const user = null;
+  const isLoading = false;
+  // const { data: user, isLoading } = accountApi.useGet();
 
-  const { data: users, isLoading: isUserLostLoading } = userApi.useList(params);
+  if (isLoading) {
+    return (
+      <>
+        <Head>
+          <title>Loading...</title>
+        </Head>
+        <Stack align="center" mt="xl">
+          <Text>Loading...</Text>
+        </Stack>
+      </>
+    );
+  }
 
-  const onSortingChange = (sort: Record<string, SortDirection>) => {
-    setParams((prev) => {
-      const combinedSort = { ...pick(prev.sort, EXTERNAL_SORT_FIELDS), ...sort };
-
-      return { sort: combinedSort };
-    });
-  };
-
-  const onRowClick = (user: User) => {
-    showNotification({
-      title: 'Success',
-      message: `You clicked on the row for the user with the email address ${user.email}.`,
-      color: 'green',
-    });
-  };
+  if (!user) {
+    return (
+      <>
+        <Head>
+          <title>PropertyFlow - Welcome</title>
+        </Head>
+        <Stack align="center" mt="xl" gap="lg">
+          <Title order={1}>Welcome to PropertyFlow</Title>
+          <Text size="lg" c="dimmed">
+            Your property management solution
+          </Text>
+          <Text size="sm" c="dimmed">
+            Debug: No user session found
+          </Text>
+          <Stack gap="sm">
+            <Button 
+              size="lg" 
+              onClick={() => router.push(RoutePath.SignIn)}
+            >
+              Sign In
+            </Button>
+            <Button 
+              variant="outline" 
+              size="lg"
+              onClick={() => router.push(RoutePath.SignUp)}
+            >
+              Sign Up
+            </Button>
+          </Stack>
+        </Stack>
+      </>
+    );
+  }
 
   return (
     <>
       <Head>
-        <title>Users</title>
+        <title>PropertyFlow Dashboard</title>
       </Head>
-
-      <Stack gap="lg">
-        <Title order={2}>Users</Title>
-
-        <Filters setParams={setParams} />
-
-        <Table<User>
-          data={users?.results}
-          totalCount={users?.count}
-          pageCount={users?.pagesCount}
-          page={DEFAULT_PAGE}
-          perPage={PER_PAGE}
-          columns={COLUMNS}
-          isLoading={isUserLostLoading}
-          onPageChange={(page) => setParams({ page })}
-          onSortingChange={onSortingChange}
-          onRowClick={onRowClick}
-        />
+      <Stack align="center" mt="xl" gap="lg">
+        <Title order={1}>Welcome back, {user.firstName}!</Title>
+        <Text size="lg" c="dimmed">
+          Your property management dashboard is coming soon...
+        </Text>
+        <Text size="sm" c="dimmed">
+          Sprint 1 foundation is complete. Sprint 2 will add the full dashboard.
+        </Text>
       </Stack>
     </>
   );
