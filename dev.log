@@ -1,0 +1,306 @@
+
+> ship@ turbo-start /Users/adamjudeh/everyday_co/propertymanagement
+> turbo run development
+
+turbo 2.5.4
+
+• Packages in scope: api, app-constants, app-types, enums, eslint-config, mailer, prettier-config, schemas, tsconfig, web
+• Running development in 10 packages
+• Remote caching disabled
+web:dev: cache bypass, force executing 524cf4c7e9cb15ed
+api:migrate-dev: cache bypass, force executing 7e7ae6d5c1f9e2f5
+api:dev: cache bypass, force executing 0347d4b9c312ff94
+mailer:dev: cache bypass, force executing 02c8d8f5a5777ebf
+web:dev: 
+web:dev: > web@1.0.0 dev /Users/adamjudeh/everyday_co/propertymanagement/apps/web
+web:dev: > next dev -p 3002
+web:dev: 
+api:migrate-dev: 
+api:migrate-dev: > api@1.0.0 migrate-dev /Users/adamjudeh/everyday_co/propertymanagement/apps/api
+api:migrate-dev: > NODE_ENV=development APP_ENV=development tsx --env-file=.env src/migrator.ts
+api:migrate-dev: 
+api:dev: 
+api:dev: > api@1.0.0 dev /Users/adamjudeh/everyday_co/propertymanagement/apps/api
+api:dev: > NODE_ENV=development APP_ENV=development tsx watch --env-file=.env src/app.ts
+api:dev: 
+mailer:dev: 
+mailer:dev: > mailer@0.0.0 dev /Users/adamjudeh/everyday_co/propertymanagement/packages/mailer
+mailer:dev: > email dev --port 4000
+mailer:dev: 
+mailer:dev:  [33m⚠[39m Port 4000 is already in use, trying 4001
+mailer:dev:     React Email 4.2.4
+mailer:dev:     Running preview at:          http://localhost:4001
+mailer:dev: 
+mailer:dev: - Getting react-email preview server ready...
+mailer:dev: 
+web:dev:    ▲ Next.js 15.2.4
+web:dev:    - Local:        http://localhost:3002
+web:dev:    - Network:      http://192.168.50.207:3002
+web:dev:    - Environments: .env.development
+web:dev: 
+web:dev:  ✓ Starting...
+mailer:dev:  ⚠ Warning: Found multiple lockfiles. Selecting /Users/adamjudeh/package-lock.json.
+mailer:dev:    Consider removing the lockfiles at:
+mailer:dev:    * /Users/adamjudeh/everyday_co/propertymanagement/pnpm-lock.yaml
+mailer:dev: 
+mailer:dev:   [32m✔[39m Ready in 0.3s
+mailer:dev: 
+api:migrate-dev: Connected to mongodb.
+api:dev: [32minfo[39m: [Redis] Connection established successfully.
+api:dev: [32minfo[39m: Connected to mongodb.
+api:dev: [32minfo[39m: [Socket.io] Server initialized successfully.
+api:dev: [32minfo[39m: API server is listening on 3001 in development environment
+api:migrate-dev: [32minfo[39m: [Migrator] No new migrations found, stopping the process.
+api:migrate-dev:       Current database version is 1
+api:schedule-dev: cache bypass, force executing 76529f1c64f0948b
+api:schedule-dev: 
+api:schedule-dev: > api@1.0.0 schedule-dev /Users/adamjudeh/everyday_co/propertymanagement/apps/api
+api:schedule-dev: > NODE_ENV=development APP_ENV=development tsx watch --env-file=.env src/scheduler.ts
+api:schedule-dev: 
+api:schedule-dev: [32minfo[39m: [Scheduler] Server has been started
+web:dev:  ✓ Ready in 1318ms
+api:dev: [36mhttp[39m: <-- GET /health
+api:dev: [36mhttp[39m: --> GET /health 200 3ms 2b
+web:dev:  ○ Compiling / ...
+web:dev:  ✓ Compiled / in 1632ms (1658 modules)
+web:dev:  GET / 200 in 2808ms
+web:dev:  ✓ Compiled in 163ms (1421 modules)
+web:dev:  ✓ Compiled / in 473ms (1474 modules)
+web:dev:  GET / 200 in 931ms
+web:dev:  GET / 200 in 416ms
+web:dev:  ✓ Compiled in 158ms (1474 modules)
+web:dev:  ✓ Compiled /404 in 298ms (1425 modules)
+web:dev:  GET /dashboard 404 in 768ms
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 401 8ms 12b
+web:dev:  ✓ Compiled / in 89ms (1478 modules)
+web:dev:  GET / 200 in 540ms
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 401 1ms 12b
+web:dev:  ○ Compiling /sign-in ...
+web:dev:  ✓ Compiled /sign-in in 1262ms (1577 modules)
+api:dev: [36mhttp[39m: <-- GET /account/sign-in/google
+api:dev: [36mhttp[39m: --> GET /account/sign-in/google 302 5ms 103b
+web:dev:  GET /?error=Google%2520OAuth%2520credentials%2520are%2520not%2520setup 200 in 497ms
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 401 0ms 12b
+api:dev: [36mhttp[39m: <-- POST /account/sign-in
+api:dev: [31merror[39m: {
+api:dev:     "credentials": [
+api:dev:         "The email or password you have entered is invalid"
+api:dev:     ]
+api:dev: }
+api:dev: [36mhttp[39m: --> POST /account/sign-in 400 11ms 80b
+web:dev:  ✓ Compiled /sign-up in 168ms (1583 modules)
+api:dev: [36mhttp[39m: <-- POST /account/sign-up
+api:dev: [31merror[39m: [Mixpanel] The analytics service was not initialized
+api:dev: [32minfo[39m: published in-memory event: users.created
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [31merror[39m: [Resend] API key is not provided
+api:dev: [34mdebug[39m: [Resend] Email data:
+api:dev: [34mdebug[39m: {
+api:dev:     "subject": "Please Confirm Your Email Address for Ship",
+api:dev:     "template": "VERIFY_EMAIL",
+api:dev:     "params": {
+api:dev:         "firstName": "Adam",
+api:dev:         "href": "http://localhost:3001/account/verify-email?token=68c743ac5cb0567f7f4379d1.jckth24t57ybtm5jt6c8i2zi"
+api:dev:     }
+api:dev: }
+api:dev: [36mhttp[39m: --> POST /account/sign-up 200 40ms 78b
+api:dev: [36mhttp[39m: <-- GET /account/verify-email?token=68c743ac5cb0567f7f4379d1.jckth24t57ybtm5jt6c8i2zi
+api:dev: [32minfo[39m: published in-memory event: tokens.deleted
+api:dev: [34mdebug[39m: [Socket.IO] Published [user:updated] event to user-68c743ac5cb0567f7f4379d0, the data is:
+api:dev: [34mdebug[39m: {
+api:dev:     "_id": "68c743ac5cb0567f7f4379d0",
+api:dev:     "createdOn": "2025-09-14T22:37:32.559Z",
+api:dev:     "updatedOn": "2025-09-14T22:37:46.427Z",
+api:dev:     "firstName": "Adam",
+api:dev:     "lastName": "Judeh",
+api:dev:     "email": "adam@everydayhomebuyers.com",
+api:dev:     "isEmailVerified": true
+api:dev: }
+api:dev: [32minfo[39m: published in-memory event: users.updated
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [31merror[39m: [Resend] API key is not provided
+api:dev: [34mdebug[39m: [Resend] Email data:
+api:dev: [34mdebug[39m: {
+api:dev:     "subject": "Welcome to Ship Community!",
+api:dev:     "template": "SIGN_UP_WELCOME",
+api:dev:     "params": {
+api:dev:         "firstName": "Adam",
+api:dev:         "href": "http://localhost:3002/sign-in"
+api:dev:     }
+api:dev: }
+api:dev: [36mhttp[39m: --> GET /account/verify-email?token=68c743ac5cb0567f7f4379d1.jckth24t57ybtm5jt6c8i2zi 302 510ms 38b
+web:dev:  GET / 200 in 486ms
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 200 9ms 252b
+web:dev:  GET /sign-up 200 in 507ms
+web:dev:  GET / 200 in 412ms
+web:dev:  ✓ Compiled in 399ms (1571 modules)
+web:dev:  ✓ Compiled in 101ms (1571 modules)
+web:dev:  ✓ Compiled in 191ms (1571 modules)
+web:dev:  ✓ Compiled in 660ms (1528 modules)
+web:dev:  GET / 200 in 463ms
+web:dev:  GET /sign-up 200 in 421ms
+web:dev:  HEAD /sign-up 200 in 417ms
+web:dev:  GET /sign-up 200 in 415ms
+api:dev: [36mhttp[39m: <-- POST /account/sign-up
+api:dev: [31merror[39m: [Mixpanel] The analytics service was not initialized
+api:dev: [32minfo[39m: published in-memory event: users.created
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [31merror[39m: [Resend] API key is not provided
+api:dev: [34mdebug[39m: [Resend] Email data:
+api:dev: [34mdebug[39m: {
+api:dev:     "subject": "Please Confirm Your Email Address for Ship",
+api:dev:     "template": "VERIFY_EMAIL",
+api:dev:     "params": {
+api:dev:         "firstName": "Test",
+api:dev:         "href": "http://localhost:3001/account/verify-email?token=68c7448a5cb0567f7f4379d4.nmif2k9yd9zurut4lis3is9f"
+api:dev:     }
+api:dev: }
+api:dev: [36mhttp[39m: --> POST /account/sign-up 200 20ms 78b
+web:dev:  GET /sign-up 200 in 431ms
+web:dev:  GET /sign-up 200 in 426ms
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 401 6ms 12b
+web:dev:  ✓ Compiled in 255ms (1528 modules)
+web:dev:  GET / 200 in 441ms
+web:dev:  ✓ Compiled /test in 395ms (1532 modules)
+web:dev:  GET /test 200 in 828ms
+web:dev:  GET /test 200 in 412ms
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 200 13ms 252b
+web:dev:  ✓ Compiled in 791ms (1532 modules)
+web:dev:  GET /test 200 in 432ms
+web:dev:  GET /test 200 in 412ms
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 401 0ms 12b
+web:dev:  ✓ Compiled in 169ms (1532 modules)
+web:dev:  GET /test 200 in 432ms
+web:dev:  GET /test 200 in 473ms
+web:dev:  ✓ Compiled in 199ms (1532 modules)
+web:dev:  GET /test 200 in 444ms
+web:dev:  GET /sign-up 200 in 437ms
+web:dev:  GET / 200 in 437ms
+web:dev:  GET / 200 in 412ms
+web:dev:  GET / 200 in 409ms
+web:dev:  GET / 200 in 416ms
+web:dev:  ✓ Compiled in 252ms (1532 modules)
+web:dev:  GET / 200 in 428ms
+web:dev:  GET / 200 in 422ms
+web:dev:  GET / 200 in 423ms
+web:dev:  ✓ Compiled in 248ms (1532 modules)
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 200 11ms 252b
+web:dev:  ✓ Compiled in 319ms (1528 modules)
+web:dev:  ✓ Compiled in 106ms (1528 modules)
+web:dev:  GET /sign-up 200 in 449ms
+web:dev:  GET /sign-up 200 in 410ms
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 401 0ms 12b
+web:dev:  ✓ Compiled in 214ms (1528 modules)
+web:dev:  GET /sign-up 200 in 441ms
+web:dev:  GET /sign-up 200 in 426ms
+web:dev:  ✓ Compiled in 284ms (1528 modules)
+web:dev:  ✓ Compiled in 213ms (1528 modules)
+web:dev:  GET /sign-up 200 in 455ms
+web:dev:  GET / 200 in 430ms
+web:dev:  GET / 200 in 462ms
+web:dev:  GET / 200 in 446ms
+web:dev:  ✓ Compiled in 216ms (1528 modules)
+web:dev:  GET / 200 in 480ms
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 200 24ms 252b
+api:dev: [36mhttp[39m: <-- POST /account/sign-up
+api:dev: [31merror[39m: {
+api:dev:     "email": [
+api:dev:         "User with this email is already registered"
+api:dev:     ]
+api:dev: }
+api:dev: [36mhttp[39m: --> POST /account/sign-up 400 16ms 67b
+web:dev:  ○ Compiling /sign-in ...
+web:dev:  ✓ Compiled /sign-in in 631ms (1532 modules)
+api:dev: [36mhttp[39m: <-- POST /account/sign-in
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [36mhttp[39m: --> POST /account/sign-in 200 75ms 252b
+api:dev: [36mhttp[39m: <-- POST /account/sign-in
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [36mhttp[39m: --> POST /account/sign-in 200 29ms 252b
+api:dev: [36mhttp[39m: <-- POST /account/sign-in
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [36mhttp[39m: --> POST /account/sign-in 200 31ms 252b
+api:dev: [36mhttp[39m: <-- POST /account/sign-in
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [36mhttp[39m: --> POST /account/sign-in 200 37ms 252b
+api:dev: [36mhttp[39m: <-- POST /account/sign-in
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [36mhttp[39m: --> POST /account/sign-in 200 41ms 252b
+web:dev:  GET /sign-in 200 in 641ms
+api:dev: [36mhttp[39m: <-- POST /account/sign-in
+api:dev: [31merror[39m: {
+api:dev:     "email": [
+api:dev:         "Please verify your email to sign in"
+api:dev:     ]
+api:dev: }
+api:dev: [36mhttp[39m: --> POST /account/sign-in 400 44ms 60b
+api:dev: [36mhttp[39m: <-- POST /account/sign-up
+api:dev: [31merror[39m: [Mixpanel] The analytics service was not initialized
+api:dev: [32minfo[39m: published in-memory event: users.created
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [31merror[39m: [Resend] API key is not provided
+api:dev: [34mdebug[39m: [Resend] Email data:
+api:dev: [34mdebug[39m: {
+api:dev:     "subject": "Please Confirm Your Email Address for Ship",
+api:dev:     "template": "VERIFY_EMAIL",
+api:dev:     "params": {
+api:dev:         "firstName": "Adam",
+api:dev:         "href": "http://localhost:3001/account/verify-email?token=68c749085cb0567f7f4379db.83sx9t3axqe5a2ikrmv98x3q"
+api:dev:     }
+api:dev: }
+api:dev: [36mhttp[39m: --> POST /account/sign-up 200 26ms 78b
+api:dev: [36mhttp[39m: <-- PUT /account/verify-email
+api:dev: [36mhttp[39m: --> PUT /account/verify-email 401 0ms 12b
+api:dev: [36mhttp[39m: <-- GET /account/verify-email?token=68c749085cb0567f7f4379db.83sx9t3axqe5a2ikrmv98x3q
+api:dev: [32minfo[39m: published in-memory event: tokens.deleted
+api:dev: [34mdebug[39m: [Socket.IO] Published [user:updated] event to user-68c749085cb0567f7f4379da, the data is:
+api:dev: [34mdebug[39m: {
+api:dev:     "_id": "68c749085cb0567f7f4379da",
+api:dev:     "createdOn": "2025-09-14T23:00:24.590Z",
+api:dev:     "updatedOn": "2025-09-14T23:00:38.194Z",
+api:dev:     "firstName": "Adam",
+api:dev:     "lastName": "Jude",
+api:dev:     "email": "adam@test.com",
+api:dev:     "isEmailVerified": true
+api:dev: }
+api:dev: [32minfo[39m: published in-memory event: users.updated
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [31merror[39m: [Resend] API key is not provided
+api:dev: [34mdebug[39m: [Resend] Email data:
+api:dev: [34mdebug[39m: {
+api:dev:     "subject": "Welcome to Ship Community!",
+api:dev:     "template": "SIGN_UP_WELCOME",
+api:dev:     "params": {
+api:dev:         "firstName": "Adam",
+api:dev:         "href": "http://localhost:3002/sign-in"
+api:dev:     }
+api:dev: }
+api:dev: [36mhttp[39m: --> GET /account/verify-email?token=68c749085cb0567f7f4379db.83sx9t3axqe5a2ikrmv98x3q 302 27ms 38b
+api:dev: [36mhttp[39m: <-- POST /account/sign-in
+api:dev: [32minfo[39m: published in-memory event: tokens.created
+api:dev: [36mhttp[39m: --> POST /account/sign-in 200 29ms 237b
+api:dev: [36mhttp[39m: <-- GET /account
+web:dev:  ✓ Compiled in 1099ms (1529 modules)
+api:dev: [36mhttp[39m: --> GET /account 200 49ms 252b
+api:dev: [36mhttp[39m: <-- GET /account
+api:dev: [36mhttp[39m: --> GET /account 200 7ms 252b
+web:dev:  ✓ Compiled in 245ms (1529 modules)
+web:dev:  GET /sign-in 200 in 453ms
+web:dev:  GET /sign-in 200 in 452ms
+web:dev:  ✓ Compiled in 244ms (1529 modules)
+web:dev:  GET /sign-in 200 in 436ms
+web:dev:  GET /sign-in 200 in 414ms
+web:dev:  ✓ Compiled in 332ms (1529 modules)
+web:dev:  ✓ Compiled in 228ms (1529 modules)
+web:dev:  GET /sign-in 200 in 465ms
+web:dev:  ✓ Compiled in 244ms (1529 modules)

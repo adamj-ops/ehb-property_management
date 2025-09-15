@@ -1,0 +1,217 @@
+# Property Management Platform Architecture
+
+## Domain Model (Inspired by Circle's Linear-style Interface)
+
+```mermaid
+erDiagram
+    PARTY ||--o{ PARTY_ROLE : has
+    PARTY_ROLE }o--|| ASSET : scoped_to
+    ASSET ||--o{ LEASE : contains
+    ASSET ||--o{ WORK_ORDER : has
+    WORK_ORDER ||--o{ TASK : contains
+    WORK_ORDER ||--o{ COST_LINE : has
+    LEASE ||--o{ THREAD : generates
+    WORK_ORDER ||--o{ THREAD : generates
+    
+    PARTY {
+        string id PK
+        string type "PERSON|ORG"
+        string displayName
+        string email
+        string phone
+        json contactInfo
+        datetime createdAt
+        datetime updatedAt
+    }
+    
+    PARTY_ROLE {
+        string id PK
+        string partyId FK
+        string assetId FK
+        string roleType "OWNER|TENANT|VENDOR|MANAGER|MAINTENANCE"
+        string status "ACTIVE|INACTIVE"
+        json permissions
+        datetime createdAt
+        datetime updatedAt
+    }
+    
+    ASSET {
+        string id PK
+        string portfolioId FK
+        string type "PORTFOLIO|PROPERTY|UNIT"
+        string name
+        string address
+        json details
+        string status
+        datetime createdAt
+        datetime updatedAt
+    }
+    
+    LEASE {
+        string id PK
+        string assetId FK
+        string tenantId FK
+        string ownerId FK
+        datetime startDate
+        datetime endDate
+        decimal rentAmount
+        string status "ACTIVE|EXPIRED|TERMINATED"
+        json terms
+        datetime createdAt
+        datetime updatedAt
+    }
+    
+    WORK_ORDER {
+        string id PK
+        string assetId FK
+        string requestedBy FK
+        string assignedTo FK
+        string priority "LOW|MEDIUM|HIGH|URGENT"
+        string status "OPEN|IN_PROGRESS|COMPLETED|CLOSED"
+        string category
+        string title
+        text description
+        datetime dueDate
+        datetime completedAt
+        datetime createdAt
+        datetime updatedAt
+    }
+    
+    TASK {
+        string id PK
+        string workOrderId FK
+        string assignedTo FK
+        string title
+        text description
+        string status "TODO|IN_PROGRESS|COMPLETED"
+        datetime dueDate
+        datetime completedAt
+        datetime createdAt
+        datetime updatedAt
+    }
+    
+    COST_LINE {
+        string id PK
+        string workOrderId FK
+        string category
+        decimal amount
+        string currency
+        string status "ESTIMATED|APPROVED|PAID"
+        datetime createdAt
+        datetime updatedAt
+    }
+    
+    THREAD {
+        string id PK
+        string entityType "LEASE|WORK_ORDER"
+        string entityId FK
+        string subject
+        text lastMessage
+        datetime lastActivityAt
+        datetime createdAt
+        datetime updatedAt
+    }
+    
+    MESSAGE {
+        string id PK
+        string threadId FK
+        string authorId FK
+        text content
+        json attachments
+        datetime createdAt
+        datetime updatedAt
+    }
+    
+    DOMAIN_EVENT {
+        string id PK
+        string type
+        string entityType
+        string entityId
+        json payload
+        datetime occurredAt
+    }
+```
+
+## System Architecture
+
+```mermaid
+graph TB
+    subgraph "Frontend (Next.js + Mantine)"
+        A[Web App] --> B[Dashboard]
+        A --> C[Work Orders]
+        A --> D[Properties]
+        A --> E[Tenants]
+        A --> F[Reports]
+    end
+    
+    subgraph "Backend (Koa.js)"
+        G[API Gateway] --> H[Auth Service]
+        G --> I[Property Service]
+        G --> J[Work Order Service]
+        G --> K[Lease Service]
+        G --> L[Notification Service]
+    end
+    
+    subgraph "Data Layer"
+        M[(MongoDB)]
+        N[(Redis Cache)]
+        O[File Storage]
+    end
+    
+    subgraph "Event System"
+        P[Domain Events]
+        Q[Scheduler/Agents]
+        R[Email Service]
+        S[WebSocket Service]
+    end
+    
+    A --> G
+    G --> M
+    G --> N
+    G --> O
+    H --> P
+    I --> P
+    J --> P
+    K --> P
+    P --> Q
+    Q --> R
+    Q --> S
+    S --> A
+```
+
+## Feature Mapping (Circle → Property Management)
+
+| Circle Feature | Property Management Equivalent | Status |
+|---|---|---|
+| Issues | Work Orders/Maintenance Requests | 🏗️ Planned |
+| Projects | Property Portfolios | 🏗️ Planned |
+| Teams | Property Managers, Tenants, Vendors | 🏗️ Planned |
+| Labels | Work Order Categories | 🏗️ Planned |
+| Assignees | Assigned Staff/Contractors | 🏗️ Planned |
+| Comments | Thread Messages | 🏗️ Planned |
+| Attachments | Documents/Photos | 🏗️ Planned |
+| Filters | Search & Filter Work Orders | 🏗️ Planned |
+| Views | Custom Dashboard Views | 🏗️ Planned |
+| Roadmaps | Maintenance Schedules | 🏗️ Planned |
+
+## Technology Stack
+
+### Frontend
+- **Framework**: Next.js (App Router)
+- **UI Library**: Mantine (adapted from Circle's shadcn/ui)
+- **State Management**: TanStack Query
+- **Forms**: React Hook Form + Zod
+- **Styling**: CSS Modules + Mantine themes
+
+### Backend
+- **Framework**: Koa.js
+- **Database**: MongoDB
+- **Cache**: Redis
+- **Authentication**: JWT + Sessions
+- **File Storage**: Local/S3 compatible
+
+### Infrastructure
+- **Deployment**: Digital Ocean Apps
+- **Infrastructure**: Pulumi
+- **Monitoring**: Built-in logging
+- **CI/CD**: GitHub Actions (planned)
